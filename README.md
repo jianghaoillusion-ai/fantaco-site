@@ -30,3 +30,7 @@ python3 _src/archive/build.py
 ### 數據來源
 
 前兩屆數字皆出自贊助簡報「Fantaco魔術節_前兩屆成果.pptx」（2026-07-29 版）：第一屆見第 3、7 頁；第二屆見第 15、22 頁。「5 演出區」依第二屆官方節目表。
+
+## Google Search Console 驗證檔（永久保留）
+
+根目錄 `google24c4d88481126332.html` 用於 Google Search Console 網站擁有權驗證。驗證完成後仍須永久保留，不要刪除、改名、搬移或修改內容，以免後續重新驗證失敗。
