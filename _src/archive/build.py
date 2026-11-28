@@ -4,7 +4,7 @@ Usage: python3 _src/archive/build.py   (run from anywhere)"""
 import json, html, os, pathlib
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-V = '5'
+V = '6'
 cfg = json.loads((HERE / 'editions.json').read_text())
 LAY = (HERE / 'layout.html').read_text()
 FOLLOW = (HERE / 'pages' / '_follow.html').read_text()

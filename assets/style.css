@@ -1,5 +1,5 @@
 :root{
-  --navy:#183c7a;--navy-2:#0f2754;--ink:#1b2142;--ink-2:#3b4468;--muted:#6b7190;
+  --navy:#183c7a;--navy-2:#0f2754;--ink:#1b2142;--ink-2:#3b4468;--muted:#5d6382;
   --moon:#fee28a;--yellow:#ffed00;--sky:#3271ab;--pink:#f4b6c8;--mint:#e4edd8;--green:#8dc073;--green-d:#5f9a48;
   --cream:#fbfaf6;--line:rgba(27,33,66,.1);--card:#fff;
   --r:22px;--r-s:14px;--ease:cubic-bezier(.22,.61,.36,1);
@@ -231,6 +231,17 @@ h2{font-size:clamp(30px,5.2vw,56px);line-height:1.15;font-weight:800;letter-spac
 .ft a:hover{color:#fff}
 .ft nav{display:flex;gap:22px;flex-wrap:wrap}
 .ft .copy{width:100%;border-top:1px solid rgba(255,255,255,.1);padding-top:20px;margin-top:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* mobile + tablet: tap targets ≥44px, small text ≥14px */
+@media(max-width:1024px){
+  .hd .logo{display:inline-flex;align-items:center;min-height:44px;padding:7px 0}
+  .ft{padding:44px 0 28px}
+  .ft .wrap{gap:14px 30px}
+  .ft a{display:inline-flex;align-items:center;min-height:44px}
+  .ft nav{gap:0 18px}
+  .ft .copy{padding-top:8px;margin-top:0;gap:0 10px;align-items:center}
+  .fact small,.ed small,.tip .hint,.credits h3,.credits h4{font-size:14px}
+}
 
 /* page hero (subpages) */
 .phero{padding:140px 0 40px;text-align:center}
