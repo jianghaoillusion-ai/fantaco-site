@@ -12,9 +12,32 @@ eds = sorted(cfg['editions'], key=lambda e: -e['year'])   # newest first
 e = html.escape
 A = '/assets/recap/'
 
-def page(path, title, desc, main, cls='', preload=''):
+def schema(path, title, edition=None):
+    home = 'https://fantaco.com.tw/'
+    url = home + path.strip('/') + '/'
+    crumbs = [('FANTACO 魔幻藝術節', home)]
+    if edition:
+        crumbs.append(('歷屆回顧', home + 'archive/'))
+    crumbs.append((title.split('｜')[0], url))
+    web = {'@type': 'WebPage', '@id': url + '#webpage', 'url': url, 'name': title,
+           'isPartOf': home + '#brand', 'breadcrumb': {'@id': url + '#breadcrumb'}}
+    graph = [web, {'@type': 'BreadcrumbList', '@id': url + '#breadcrumb',
+                   'itemListElement': [{'@type': 'ListItem', 'position': i, 'name': name, 'item': link}
+                                       for i, (name, link) in enumerate(crumbs, 1)]}]
+    if edition:
+        event_id = url + '#event'
+        web['mainEntity'] = {'@id': event_id}
+        graph.append({'@type': 'Event', '@id': event_id, 'url': url,
+                      'name': edition['no'] + ' FANTACO 魔幻藝術節《' + edition['name'] + '》',
+                      'startDate': edition['startDate'], 'endDate': edition['endDate'],
+                      'location': {'@type': 'Place', 'name': edition['venue']}})
+    data = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False)
+    return '<script type="application/ld+json">' + data.replace('<', r'\u003c') + '</script>'
+
+
+def page(path, title, desc, main, cls='', preload='', edition=None):
     s = LAY
-    for k, v in (('{{TITLE}}', e(title)), ('{{DESC}}', e(desc)), ('{{PATH}}', path), ('{{V}}', V),
+    for k, v in (('{{SCHEMA}}', schema(path, title, edition)), ('{{TITLE}}', e(title)), ('{{DESC}}', e(desc)), ('{{PATH}}', path), ('{{V}}', V),
                  ('{{PRELOAD}}', preload), ('{{MAINCLASS}}', f' class="{cls}"' if cls else ''), ('{{MAIN}}', main)):
         s = s.replace(k, v)
     out = ROOT / path.strip('/') / 'index.html'
@@ -93,4 +116,4 @@ for i, ed in enumerate(eds):
         o = eds[i + 1]; nav.append(f'<a class="btn line" href="/archive/{o["year"]}/">上一屆：{o["no"]} {o["name"]} <span class="arr">→</span></a>')
     nav.append('<a class="btn line" href="/archive/">歷屆回顧 <span class="arr">→</span></a>')
     body = body.replace('<!--RC:PAGER-->', '<section><div class="wrap center reveal rc-pager">' + ''.join(nav) + '</div></section>')
-    page(f'/archive/{ed["year"]}/', ed['title'], ed['desc'], body + LB)
+    page(f'/archive/{ed["year"]}/', ed['title'], ed['desc'], body + LB, edition=ed)
