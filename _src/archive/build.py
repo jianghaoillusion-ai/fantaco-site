@@ -52,7 +52,7 @@ for ed in eds:
     c = ed['card']
     st = ''.join(f'<li><b>{e(a)}{suf(b)}</b><span>{e(l)}</span></li>' for a, b, l in c['stats'])
     cards.append(f'''<a class="rc-card rc-fx" href="/archive/{ed["year"]}/">
- <div class="rc-card-media"><img src="{A}{c["img_sm"]}" srcset="{A}{c["img_sm"]} 800w, {A}{c["img"]} 1800w" sizes="(min-width:900px) 50vw, 100vw" alt="{ed["no"]} {ed["name"]}" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-src="{A}{c["video"]}" aria-hidden="true"></video></div>
+ <div class="rc-card-media"><img src="{A}{c["img_sm"]}" srcset="{A}{c["img_sm"]} 800w, {A}{c["img"]} 1800w" sizes="(min-width:900px) 50vw, 100vw" width="{c["width"]}" height="{c["height"]}" alt="{ed["no"]} {ed["name"]}" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-src="{A}{c["video"]}" aria-hidden="true"></video></div>
  <div class="rc-card-tx"><p class="rc-card-k">{ed["no"]}<span>{ed["year"]}</span></p><h2>{ed["name"]}</h2>
  <ul class="rc-card-st">{st}</ul><span class="rc-card-go" aria-hidden="true">→</span></div>
 </a>''')
@@ -60,7 +60,7 @@ mv = h.get('mv')
 mvh = (f'''<section class="rc-mv" aria-labelledby="mvh"><div class="rc-w"><h2 id="mvh" class="rc-fx">{e(mv["title"])}</h2>
 <div class="vid rc-fx" data-yt="{mv["yt"]}" role="button" tabindex="0" aria-label="播放 {e(mv["title"])}"><img src="https://i.ytimg.com/vi/{mv["yt"]}/maxresdefault.jpg" alt="{e(mv["title"])}" loading="lazy" width="1280" height="720"><span class="play"></span></div></div></section>''') if mv else ''
 main = f'''<section class="rc-hero" aria-label="歷屆回顧">
- <img class="rc-poster" src="{A}{h["poster"]}" alt="" fetchpriority="high">
+ <img class="rc-poster" src="{A}{h["poster"]}" width="1280" height="720" alt="" fetchpriority="high">
  <video muted loop playsinline preload="none" poster="{A}{h["poster"]}" data-src="{A}{h["video"]}" aria-hidden="true"></video>
  <div class="rc-hero-in"><p class="rc-eyebrow">FANTACO 魔幻藝術節</p><h1>歷屆回顧</h1></div>
  <a class="rc-cue" href="#pick" aria-label="選擇屆別"></a>

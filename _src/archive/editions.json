@@ -22,7 +22,7 @@
    "body": "pages/2024.html",
    "card": {
     "img": "image12-1800.webp",
-    "img_sm": "image12-800.webp",
+    "img_sm": "image12-800.webp", "width": 800, "height": 533,
     "video": "e1loop.mp4",
     "stats": [
      [
@@ -306,7 +306,7 @@
    "body": "pages/2025.html",
    "card": {
     "img": "image96-1800.webp",
-    "img_sm": "image96-800.webp",
+    "img_sm": "image96-800.webp", "width": 800, "height": 533,
     "video": "e2loop.mp4",
     "stats": [
      [
