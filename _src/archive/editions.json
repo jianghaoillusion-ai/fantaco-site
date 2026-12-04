@@ -13,7 +13,8 @@
  "editions": [
   {
    "year": 2024,
-   "startDate": "2024-11-30", "endDate": "2024-12-01",
+   "startDate": "2024-11-30",
+   "endDate": "2024-12-01",
    "no": "第一屆",
    "name": "魔幻星球",
    "dates": "2024.11.30 – 12.01",
@@ -23,7 +24,9 @@
    "body": "pages/2024.html",
    "card": {
     "img": "image12-1800.webp",
-    "img_sm": "image12-800.webp", "width": 800, "height": 533,
+    "img_sm": "image12-800.webp",
+    "width": 800,
+    "height": 533,
     "video": "e1loop.mp4",
     "stats": [
      [
@@ -294,11 +297,22 @@
      "h": 533,
      "cap": "夜間市集"
     }
-   ]
+   ],
+   "startTime": "13:00:00",
+   "endTime": "21:00:00",
+   "venueDetail": "戶外表演空間",
+   "address": {
+    "streetAddress": "市民大道八段99號",
+    "addressLocality": "南港區",
+    "addressRegion": "臺北市",
+    "addressCountry": "TW"
+   },
+   "performerName": "來自十多個國家的魔術師、馬戲團與表演藝術家"
   },
   {
    "year": 2025,
-   "startDate": "2025-11-29", "endDate": "2025-11-30",
+   "startDate": "2025-11-29",
+   "endDate": "2025-11-30",
    "no": "第二屆",
    "name": "魔法森林",
    "dates": "2025.11.29 – 11.30",
@@ -308,7 +322,9 @@
    "body": "pages/2025.html",
    "card": {
     "img": "image96-1800.webp",
-    "img_sm": "image96-800.webp", "width": 800, "height": 533,
+    "img_sm": "image96-800.webp",
+    "width": 800,
+    "height": 533,
     "video": "e2loop.mp4",
     "stats": [
      [
@@ -569,7 +585,17 @@
      "h": 533,
      "cap": "台下互動"
     }
-   ]
+   ],
+   "startTime": "13:00:00",
+   "endTime": "20:30:00",
+   "venueDetail": "戶外表演空間",
+   "address": {
+    "streetAddress": "市民大道八段99號",
+    "addressLocality": "南港區",
+    "addressRegion": "臺北市",
+    "addressCountry": "TW"
+   },
+   "performerName": "來自 13 個國家的表演藝術家、頂尖魔術師、知名劇團與街頭藝術家"
   }
  ]
 }

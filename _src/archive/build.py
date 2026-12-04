@@ -27,10 +27,51 @@ def schema(path, title, edition=None):
     if edition:
         event_id = url + '#event'
         web['mainEntity'] = {'@id': event_id}
-        graph.append({'@type': 'Event', '@id': event_id, 'url': url,
-                      'name': edition['no'] + ' FANTACO 魔幻藝術節《' + edition['name'] + '》',
-                      'startDate': edition['startDate'], 'endDate': edition['endDate'],
-                      'location': {'@type': 'Place', 'name': edition['venue']}})
+        start = edition['startDate']
+        end = edition['endDate']
+        if edition.get('startTime'):
+            start = start + 'T' + edition['startTime'] + '+08:00'
+        if edition.get('endTime'):
+            end = end + 'T' + edition['endTime'] + '+08:00'
+        place_name = edition['venue']
+        if edition.get('venueDetail'):
+            place_name = place_name + ' ' + edition['venueDetail']
+        location = {'@type': 'Place', 'name': place_name}
+        if edition.get('address'):
+            location['address'] = {'@type': 'PostalAddress', **edition['address']}
+        images = ['https://fantaco.com.tw/assets/og-image.jpg']
+        poster = (edition.get('loop') or {}).get('poster') or (edition.get('card') or {}).get('img')
+        if poster:
+            images.append('https://fantaco.com.tw/assets/recap/' + poster)
+        event = {
+            '@type': 'Event',
+            '@id': event_id,
+            'url': url,
+            'name': edition['no'] + ' FANTACO 魔幻藝術節《' + edition['name'] + '》',
+            'startDate': start,
+            'endDate': end,
+            'eventStatus': 'https://schema.org/EventScheduled',
+            'eventAttendanceMode': 'https://schema.org/OfflineEventAttendanceMode',
+            'location': location,
+            'description': edition.get('desc') or '',
+            'image': images,
+            'organizer': {
+                '@type': 'Organization',
+                'name': '東點娛樂有限公司',
+                'url': 'https://eastpoint.com.tw/',
+                '@id': 'https://eastpoint.com.tw/#organization',
+            },
+            # 回顧頁沒有列出票價，不虛構數字；活動已結束故標示售完。
+            'offers': {
+                '@type': 'Offer',
+                'url': url,
+                'availability': 'https://schema.org/SoldOut',
+                'priceCurrency': 'TWD',
+            },
+        }
+        if edition.get('performerName'):
+            event['performer'] = {'@type': 'PerformingGroup', 'name': edition['performerName']}
+        graph.append(event)
     data = json.dumps({'@context': 'https://schema.org', '@graph': graph}, ensure_ascii=False)
     return '<script type="application/ld+json">' + data.replace('<', r'\u003c') + '</script>'
 
